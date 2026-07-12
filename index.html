@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Full-Stack Development Skill Assessment Quiz</title>
+    <meta
+      name="description"
+      content="A 35-question full-stack development skill assessment for evaluating job readiness."
+    />
+    <link rel="stylesheet" href="./styles.css?v=20260712-02" />
+  </head>
+  <body class="quiz-page">
+    <main class="app-shell">
+      <header class="topbar quiz-topbar">
+        <div>
+          <p class="eyebrow">Full-Stack Development Skills Assessment</p>
+          <h1>Job Readiness Quiz</h1>
+        </div>
+        <button id="print-results" class="icon-button" type="button" title="Print or save results">
+          <span aria-hidden="true">PDF</span>
+          <span>Save</span>
+        </button>
+      </header>
+
+      <section class="intro-panel" aria-labelledby="intro-title">
+        <div>
+          <h2 id="intro-title">35 questions. Honest proficiency results.</h2>
+          <p>
+            Answer every question, use "I don't know" instead of guessing when needed,
+            then review an overall job-readiness band, a topic-by-topic breakdown, and
+            the correct solution for each item.
+          </p>
+        </div>
+        <div class="quick-stats" aria-label="Assessment summary">
+          <span><strong>35</strong> questions</span>
+          <span><strong>12</strong> topics</span>
+          <span><strong>15-20</strong> minutes</span>
+        </div>
+      </section>
+
+      <section class="student-card" aria-labelledby="student-title">
+        <h2 id="student-title">Client Info</h2>
+        <div class="student-grid">
+          <label>
+            Name
+            <input id="student-name" autocomplete="name" type="text" placeholder="Client name" />
+          </label>
+          <label>
+            Date
+            <input id="student-date" type="date" />
+          </label>
+          <label>
+            Target Role
+            <input id="student-role" type="text" value="Full-stack developer" />
+          </label>
+        </div>
+      </section>
+
+      <section class="progress-panel" aria-label="Quiz progress">
+        <div class="progress-copy">
+          <span id="answered-count">0 of 35 questions answered</span>
+          <strong id="completion-status">Results unlock after every question is answered</strong>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <span id="progress-fill"></span>
+        </div>
+      </section>
+
+      <form id="quiz-form" class="quiz-form">
+        <div id="sections"></div>
+
+        <div class="submit-panel">
+          <div>
+            <strong>Ready to score?</strong>
+            <p>Complete all 35 multiple-choice questions to unlock the proficiency report and answer key.</p>
+          </div>
+          <button id="score-assessment" class="primary-button" type="submit" disabled>Score Quiz</button>
+        </div>
+      </form>
+
+      <section id="results" class="results-section" aria-live="polite" aria-labelledby="results-title">
+        <div class="score-sheet">
+          <div class="score-main">
+            <p class="eyebrow">Proficiency Report</p>
+            <h2 id="results-title">Quiz Score</h2>
+            <p id="student-summary"></p>
+          </div>
+          <div class="score-number">
+            <strong id="total-score">0/35</strong>
+            <span id="score-band">Not scored</span>
+          </div>
+        </div>
+
+        <div class="score-meter" aria-hidden="true">
+          <span id="score-meter-fill"></span>
+        </div>
+
+        <div class="result-grid">
+          <article>
+            <span class="panel-label">Job Readiness</span>
+            <strong id="score-band-card">Score Band</strong>
+            <p id="readiness-copy"></p>
+          </article>
+          <article>
+            <span class="panel-label">Strongest Area</span>
+            <strong id="strongest-tech">Not scored</strong>
+            <p>Your highest-scoring topic category.</p>
+          </article>
+          <article>
+            <span class="panel-label">Focus Area</span>
+            <strong id="focus-tech">Not scored</strong>
+            <p>The topic category to review first.</p>
+          </article>
+          <article>
+            <span class="panel-label">Uncertain Answers</span>
+            <strong id="idk-count">0</strong>
+            <p id="idk-copy">Questions marked "I don't know" appear here so the score stays honest.</p>
+          </article>
+        </div>
+
+        <div class="breakdown-card">
+          <div>
+            <span class="panel-label">Topic Breakdown</span>
+            <h3>Scores by skill area</h3>
+          </div>
+          <div id="section-breakdown" class="breakdown-list"></div>
+        </div>
+
+        <div class="answer-review-card">
+          <span class="panel-label">Solutions</span>
+          <h3>Your answers and the correct answers</h3>
+          <div id="answer-review" class="answer-review"></div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./src/quiz.js?v=20260712-02"></script>
+  </body>
+</html>
